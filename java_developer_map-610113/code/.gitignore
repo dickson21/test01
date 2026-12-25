@@ -1,0 +1,10 @@
+/springBasic/target
+/springBasic/.settings
+/SpringBasic/target
+/SpringMVCBasic/target
+/DubboBasic/dubbo-api/target
+/DubboBasic/dubbo-consumer/target
+/DubboBasic/dubbo-consumer2/target
+/DubboBasic/dubbo-provider/target
+/DubboBasic/.idea
+/hello-world-demo/target

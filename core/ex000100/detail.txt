@@ -1,0 +1,42 @@
+
+% mvn test -Dtest=Test#testGetUserByID
+[INFO] Running com.demo.test.Test
+Wed Oct 28 17:14:38 CST 2026 WARN: Establishing SSL connection without server's identity verification is not recommended. 
+According to MySQL 5.5.45+, 5.6.26+ and 5.7.6+ requirements SSL connection must be established by default if explicit option isn't set. 
+For compliance with existing applications not using SSL the verifyServerCertificate property is set to 'false'. 
+You need either to explicitly disable SSL by setting useSSL=false, or 
+set useSSL=true and provide truststore for server certificate verification.
+
+% mvn test -Dtest=Test#testGetUserByID
+[ERROR]   Test.init:23 » Persistence 
+### Error building SqlSession.
+### The error may exist in com/demo/mapper/UserMapper.xml
+### Cause: org.apache.ibatis.builder.BuilderException: Error parsing SQL Mapper Configuration. 
+Cause: java.io.IOException: Could not find resource com/demo/mapper/UserMapper.xml
+
+### Error building SqlSession.
+### The error may exist in com/demo/mapper/UserMapper.xml
+### Cause: org.apache.ibatis.builder.BuilderException: Error parsing SQL Mapper Configuration. Cause: java.io.IOException: Could not find resource com/demo/mapper/UserMapper.xml
+        at org.apache.ibatis.exceptions.ExceptionFactory.wrapException(ExceptionFactory.java:30)
+        at org.apache.ibatis.session.SqlSessionFactoryBuilder.build(SqlSessionFactoryBuilder.java:80)
+        at org.apache.ibatis.session.SqlSessionFactoryBuilder.build(SqlSessionFactoryBuilder.java:64)
+        at com.demo.test.Test.init(Test.java:23)
+        at java.lang.reflect.Method.invoke(Method.java:498)
+Caused by: org.apache.ibatis.builder.BuilderException: Error parsing SQL Mapper Configuration. Cause: java.io.IOException: Could not find resource com/demo/mapper/UserMapper.xml
+        at org.apache.ibatis.builder.xml.XMLConfigBuilder.parseConfiguration(XMLConfigBuilder.java:121)
+        at org.apache.ibatis.builder.xml.XMLConfigBuilder.parse(XMLConfigBuilder.java:99)
+        at org.apache.ibatis.session.SqlSessionFactoryBuilder.build(SqlSessionFactoryBuilder.java:78)
+        ... 3 more
+Caused by: java.io.IOException: Could not find resource com/demo/mapper/UserMapper.xml
+        at org.apache.ibatis.io.Resources.getResourceAsStream(Resources.java:114)
+        at org.apache.ibatis.io.Resources.getResourceAsStream(Resources.java:100)
+        at org.apache.ibatis.builder.xml.XMLConfigBuilder.mapperElement(XMLConfigBuilder.java:371)
+        at org.apache.ibatis.builder.xml.XMLConfigBuilder.parseConfiguration(XMLConfigBuilder.java:119)
+        ... 5 more
+
+
+
+% mvn test -Dtest=Test#testGetUserByID1
+[INFO] Running com.demo.test.Test
+testGetUserByID
+1-1-able-21-1001-bj

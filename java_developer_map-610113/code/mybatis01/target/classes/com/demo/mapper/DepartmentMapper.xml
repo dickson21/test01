@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.demo.mapper.DepartmentMapper">
+  <resultMap type="com.demo.bean.Department" id="departmentMap">
+    <id property="id" column="id" javaType="int" />
+    <result property="name" column="name" javaType="string" />
+  </resultMap>
+  
+  <resultMap type="com.demo.bean.Department" id="departmentUserMap">
+    <id property="id" column="id" javaType="int" />
+    <result property="name" column="name" javaType="string" />
+    <collection property="user" column="departmentID"
+      select="com.demo.mapper.UserMapper.GetUserByDepartmentID" />   
+  </resultMap>
+  
+  <select id="getDepartmentByID" parameterType="int" resultType="com.demo.bean.Department">
+    select * from department where id = #{id}
+  </select>
+  
+  <select id="getDepartmentAll" resultType="com.demo.bean.Department">
+    select * from department
+  </select>
+  
+</mapper>

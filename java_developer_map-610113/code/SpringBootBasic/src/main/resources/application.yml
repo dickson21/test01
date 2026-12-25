@@ -1,0 +1,68 @@
+server: 
+  port: 8088
+  tomcat: 
+    max-threads: 64
+    min-spare-threads: 16
+    
+ioctiger: 
+  weight: 500
+  desc: i am tiger
+  
+iocfish: 
+  weight: 500
+  desc: i am fish
+  
+spring: 
+  application: 
+    name: springbootbasic
+  datasource:
+    driver-class-name: com.mysql.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/javadevmap?characterEncoding=utf-8
+    username: root
+    password: 
+  jpa:
+    database-platform: org.hibernate.dialect.MySQL5Dialect
+    hibernate:
+      ddl-auto: update
+      
+management: 
+  context-path: /admin
+  security: 
+    enabled: true
+
+security:
+  user:
+    name: admin
+    password: mypass    
+  basic:
+    enabled: true
+    path: /admin
+
+endpoints: 
+  shutdown: 
+    enabled: true
+    id: kill
+    sensitive: true
+  metrics: 
+    enabled: true
+    sensitive: true
+    
+
+
+
+  
+  
+  
+  
+#---
+#spring:
+#  profiles: dev
+#  
+#server:
+#  port: 18001
+#---
+#spring: 
+#  profiles: prod
+#  
+#server:
+#  port: 18002

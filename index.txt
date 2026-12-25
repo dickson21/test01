@@ -1,0 +1,21 @@
+
+[Name]:[Status]:[Difficult]:[Type1]:[Type2]:[Type3]:[YYYYMMDD]:[detail]
+
+base_path = ~/myprogram/springboot/core
+-----------------------------------------------------------------------
+ex000001:OK:L:core:-:-:20261028:sb starter (jdk@8,sb@2.1.6)
+ex000002:OK:L:core:-:-:20261028:sb starter web (jdk@8,sb@1.5.21)
+ex000003:OK:L:core:-:-:20261028: basic java (jdk@8)
+ex000004:OK:L:core:-:-:20261028: junit test (jdk@8,junit@4.12)
+ex000005:OK:L:core:-:-:20261028: app-OK,test-OK (jdk@8,sb@2.7.18,junit@4.12)
+ex000006:OK:L:core:-:-:20261028: app-OK,test-OK (jdk@8,sb@2.7.18,junit@4.12)
+ex000007:OK:L:core:-:-:20261028: springboot test (jdk@8,sb@2.7.18,junit@4.12)
+ex000100:OK:L:mybatis:-:-:20261028: 11,1N mapping (jdk@8,mybatis@3.4.6,mysql@5.1.74)
+
+base_path = ~/myprogram/springboot/java_developer_map-610113/code
+-----------------------------------------------------------------------
+hello1:OK:L:core:-:-:20230819:sb starter (jdk@8,sb@2.1.6)
+hello2:OK:L:core:-:-:20230819:sb starter web (jdk@8,sb@1.5.21)
+HelloWorld:OK:L:core:-:-:20230819: basic java (jdk@8)
+hello-world-demo:OK:L:core:-:-:20230819: junit test (jdk@8,junit@4.12)
+mybatis01:OK:L:mybatis:-:-:20261028: mybatis template (jdk@8,mybatis@3.4.6,mysql@5.1.74)

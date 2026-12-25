@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.demo.mapper.UserMapper">
+
+  <resultMap id="userMap1" type="com.demo.bean.User" >
+    <id property="id" column="id" javaType="int" />
+    <result property="name" column="name" javaType="String" />
+    <result property="age" column="age" javaType="String" />
+    <result property="phone_num" column="phone_num" javaType="String" />
+    <result property="address" column="address" javaType="String" />
+    <result property="departmentID" column="departmentID" javaType="int" />
+    <association property="department" column="departmentID" javaType="com.demo.bean.Department"
+      select="com.demo.mapper.DepartmentMapper.getDepartmentByID1" />
+  </resultMap>
+
+
+
+  <resultMap id="userMap2" type="com.demo.bean.User" >
+    <id property="id" column="id" javaType="int" />
+    <result property="name" column="name" javaType="String" />
+    <result property="age" column="age" javaType="String" />
+    <result property="phone_num" column="phone_num" javaType="String" />
+    <result property="address" column="address" javaType="String" />
+    <result property="departmentID" column="d_id" javaType="int" />
+    <association property="department" column="departmentID" javaType="com.demo.bean.Department">
+      <id property="id" column="d_id" javaType="int" />
+      <result property="name" column="d_name" javaType="String"/>
+    </association>
+  </resultMap>
+
+  <select id="getUserByID1" parameterType="int" resultType="com.demo.bean.User">
+    select * from user01 where id = #{id}
+  </select>
+
+  <select id="getUserByID2" parameterType="int" resultMap="userMap2">
+    select u.id,u.name,u.age,u.phone_num,u.address,d.id d_id, d.name d_name from user01 u, department01 d where u.id=d.id and u.id = #{id}
+  </select>
+
+  <select id="getUserByID3" parameterType="int" resultMap="userMap1">
+    select * from user01 where id = #{id}
+  </select>
+ 
+
+  <select id="getUserByDepartmentID1" parameterType="int" resultType="com.demo.bean.User">
+    select * from user01 where departmentID = #{id}
+  </select>
+   
+  <select id="getUserAll" resultType="com.demo.bean.User">
+    select * from user01
+  </select>
+</mapper>
